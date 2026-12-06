@@ -1,0 +1,63 @@
+---
+layout: runbook
+title: '#4471 · three problems in one ticket'
+owner: support desk
+status: open
+reviewed: 2026-12-06
+signature: Joseph Chaaban
+---
+
+<script>
+  import ProblemSplit from '#lib/kb/ProblemSplit.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+
+  const tickets = {
+    parser: 'https://github.com/JosephChaaban/support-kb-4471/issues/1',
+    hint: 'https://github.com/JosephChaaban/support-kb-4471/issues/2',
+    'one-day move': 'https://github.com/JosephChaaban/support-kb-4471/issues/3',
+  };
+</script>
+
+[#4471](/kb/incidents/4471) is marked known: one bug, one fix queued. Its reports say otherwise.
+The ticket holds three problems, and the queued parser fix closes only one of them.
+
+<Callout kind="warn">
+Not one issue. Keep #4471 open until each problem below has its own fix.
+</Callout>
+
+## What #4471 holds
+
+<ProblemSplit ticket={4471} {tickets} />
+
+## The three problems
+
+**`parser`: day-first dates read month first.** The shared parser reads every date month
+first, so a day-first tenant's 7 April comes out as 4 July. This is the bug #4471 names, and
+the queued fix is for it. It reaches every channel except booking-v3's form.
+
+**`hint`: booking-v3 tells people to type the month first.** The booking-v3 form prints
+`MM/DD/YYYY` under its date field. The people of a day-first tenant type what the hint says,
+and the form reads their date the tenant's way, day first. The parser fix does not touch it:
+the hint does. Only form reports from tenants on booking-v3 show it. The
+[cause table](/kb/incidents/4471) already prints this row as "not this ticket — no ticket of its own".
+
+**`one-day move`: a date moves by one day.** These reports do not swap day and month. A
+Tuesday shows as the Monday before it, and one meeting reached Lisbon as Tuesday and Toronto
+as Monday. That points at time zones, not at the parser. The desk read them that way
+(`desk-notes.json`), and the cause table counted them under `parser` anyway, with a footnote.
+
+## Why one ticket hid them
+
+- Reports merge on subject alone ([decision 0001](/kb/decisions/0001-dedupe-by-subject)).
+  "Wrong date again" reads the same for all three problems.
+- Intake tags a report from the reporter's browser, not from the tenant and the form it came through.
+- The export repeats reports across overlapping pages; counted once, by id.
+
+## What the desk does now
+
+1. Keep #4471 open and link the three tickets to it.
+2. Ship the parser fix against `parser` only, then watch whether `hint` and `one-day move` reports keep coming.
+3. When a new date report arrives, file it by tenant, form and channel, and read the body for a one-day move.
+
+<RenderStamp {signature} />

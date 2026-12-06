@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../../../_app/immutable/entry/start.DjFo1BkK.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/CBlONtuz.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/C5eoEqL7.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/CASNqlmY.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/entry/app.CmvCxiXp.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/nodes/0.D_RHDOoM.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/nodes/5.Bk6vuvno.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/DPZwWv04.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/DKT8OFU4.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/CVBzP17p.js" rel="modulepreload">
+		<link href="../../../../_app/immutable/chunks/BdAtPHMn.js" rel="modulepreload">
+		<!--e2jw2j--><!----><title>#4471 · three problems in one ticket · support kb</title>
+		<link href="../../../../_app/immutable/assets/runbook.COyw0cbZ.css" rel="stylesheet">
+		<link href="../../../../_app/immutable/assets/Callout.AbLv9dM_.css" rel="stylesheet">
+		<link href="../../../../_app/immutable/assets/_page.B1xBm6MK.css" rel="stylesheet">
+  </head>
+  <body>
+    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 · three problems in one ticket</h1> <p class="meta svelte-e2jw2j"><span>owner <b>support desk</b></span> <span class="status open svelte-e2jw2j">open</span> <span class="svelte-e2jw2j">reviewed 2026-12-06 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><p><a href="/kb/incidents/4471">#4471</a> is marked known: one bug, one fix queued. Its reports say otherwise.
+The ticket holds three problems, and the queued parser fix closes only one of them.</p> <aside class="warn svelte-17bri61"><!---->Not one issue. Keep #4471 open until each problem below has its own fix.<!----></aside><!----> <h2>What #4471 holds</h2> <p class="sum svelte-h3x27m"><strong>412</strong> reports merged into #4471 · <strong>3</strong> problems <span class="dupes svelte-h3x27m">(427 rows in the export; a report that came twice counts once)</span></p> <table><thead><tr><th>problem</th><th>reports</th><th>tenants</th><th>seen</th><th>ticket</th></tr></thead><tbody><!--[--><tr><td><code>parser</code></td><td>374</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td><!--[0--><a href="https://github.com/JosephChaaban/support-kb-4471/issues/1">issue #1</a><!--]--></td></tr><tr><td><code>hint</code></td><td>33</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td><!--[0--><a href="https://github.com/JosephChaaban/support-kb-4471/issues/2">issue #2</a><!--]--></td></tr><tr><td><code>one-day move</code></td><td>5</td><td>5</td><td>2026-04-02 → 2026-10-04</td><td><!--[0--><a href="https://github.com/JosephChaaban/support-kb-4471/issues/3">issue #3</a><!--]--></td></tr><!--]--></tbody></table><!----> <h2>The three problems</h2> <p><strong><code>parser</code>: day-first dates read month first.</strong> The shared parser reads every date month
+first, so a day-first tenant’s 7 April comes out as 4 July. This is the bug #4471 names, and
+the queued fix is for it. It reaches every channel except booking-v3’s form.</p> <p><strong><code>hint</code>: booking-v3 tells people to type the month first.</strong> The booking-v3 form prints <code>MM/DD/YYYY</code> under its date field. The people of a day-first tenant type what the hint says,
+and the form reads their date the tenant’s way, day first. The parser fix does not touch it:
+the hint does. Only form reports from tenants on booking-v3 show it. The <a href="/kb/incidents/4471">cause table</a> already prints this row as “not this ticket — no ticket of its own”.</p> <p><strong><code>one-day move</code>: a date moves by one day.</strong> These reports do not swap day and month. A
+Tuesday shows as the Monday before it, and one meeting reached Lisbon as Tuesday and Toronto
+as Monday. That points at time zones, not at the parser. The desk read them that way
+(<code>desk-notes.json</code>), and the cause table counted them under <code>parser</code> anyway, with a footnote.</p> <h2>Why one ticket hid them</h2> <ul><li>Reports merge on subject alone (<a href="/kb/decisions/0001-dedupe-by-subject">decision 0001</a>).
+“Wrong date again” reads the same for all three problems.</li> <li>Intake tags a report from the reporter’s browser, not from the tenant and the form it came through.</li> <li>The export repeats reports across overlapping pages; counted once, by id.</li></ul> <h2>What the desk does now</h2> <ol><li>Keep #4471 open and link the three tickets to it.</li> <li>Ship the parser fix against <code>parser</code> only, then watch whether <code>hint</code> and <code>one-day move</code> reports keep coming.</li> <li>When a new date report arrives, file it by tenant, form and channel, and read the body for a one-day move.</li></ol> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-RAXQ-T64M</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_lx1h4r = {
+						base: new URL("../../../..", location).pathname.slice(0, -1),
+						version: "1796574966329"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../../../_app/immutable/entry/start.DjFo1BkK.js").then(async (kit) => {
+						kit.init(__sveltekit_lx1h4r);
+						const app = await import("../../../../_app/immutable/entry/app.CmvCxiXp.js");
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
