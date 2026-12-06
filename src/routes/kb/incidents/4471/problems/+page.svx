@@ -4,7 +4,7 @@ title: '#4471 · three problems in one ticket'
 owner: support desk
 status: open
 reviewed: 2026-12-06
-signature: Joseph Chaaban
+signature: 'v1.eyJzdWIiOiIxMTI0OCIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk2NTc1ODkwLCJleHAiOjE3OTY2NjIyOTB9.376lqsyzXyRdeH_wBn3VoPpf9rSKHUqGXX9XdVZQgN0'
 ---
 
 <script>
