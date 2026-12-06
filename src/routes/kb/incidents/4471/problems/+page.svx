@@ -8,15 +8,9 @@ signature: Joseph Chaaban
 ---
 
 <script>
-  import ProblemSplit from '#lib/kb/ProblemSplit.svelte';
+  import CauseTable from '#lib/kb/CauseTable.svelte';
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
   import Callout from '#lib/kb/Callout.svelte';
-
-  const tickets = {
-    parser: 'https://github.com/JosephChaaban/support-kb-4471/issues/1',
-    hint: 'https://github.com/JosephChaaban/support-kb-4471/issues/2',
-    'one-day move': 'https://github.com/JosephChaaban/support-kb-4471/issues/3',
-  };
 </script>
 
 [#4471](/kb/incidents/4471) is marked known: one bug, one fix queued. Its reports say otherwise.
@@ -28,7 +22,18 @@ Not one issue. Keep #4471 open until each problem below has its own fix.
 
 ## What #4471 holds
 
-<ProblemSplit ticket={4471} {tickets} />
+The desk's cause table, as the kb runs it. The footnote under it is the third problem.
+
+<CauseTable ticket={4471} />
+
+## The tickets
+
+- `parser`: [issue #1](https://github.com/JosephChaaban/support-kb-4471/issues/1)
+- `hint`: [issue #2](https://github.com/JosephChaaban/support-kb-4471/issues/2)
+- `one-day move`: [issue #3](https://github.com/JosephChaaban/support-kb-4471/issues/3)
+
+Each ticket counts its reports the way this table does. The one-day moves stay filed under
+`parser` by tenant, as the footnote says, and also have a ticket of their own.
 
 ## The three problems
 
@@ -45,7 +50,7 @@ the hint does. Only form reports from tenants on booking-v3 show it. The
 **`one-day move`: a date moves by one day.** These reports do not swap day and month. A
 Tuesday shows as the Monday before it, and one meeting reached Lisbon as Tuesday and Toronto
 as Monday. That points at time zones, not at the parser. The desk read them that way
-(`desk-notes.json`), and the cause table counted them under `parser` anyway, with a footnote.
+(`desk-notes.json`), and the cause table files them under `parser` by tenant, with a footnote.
 
 ## Why one ticket hid them
 

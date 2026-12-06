@@ -5,4 +5,4 @@
 - New page: `kb/incidents/4471/problems/index.html` (source: `src/routes/kb/incidents/4471/problems/+page.svx`)
 - The same page as an image: `kb/incidents/4471/problems/page.png`
 
-Its tables and the desk ref are computed at render time by the kb's own components (`ProblemSplit.svelte`, `RenderStamp.svelte`).
+Its tables and the desk ref are computed at render time by the kb's own components (`CauseTable.svelte`, `RenderStamp.svelte`).
